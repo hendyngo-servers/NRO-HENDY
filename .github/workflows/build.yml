@@ -1,0 +1,35 @@
+name: Build NRO Client
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-and-android:
+    name: Build for ${{ matrix.targetPlatform }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        targetPlatform:
+          - StandaloneWindows64
+          - Android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Unity Project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: data # Trỏ thẳng vào thư mục data chứa Assets/ProjectSettings
+          unityVersion: 2021.3.16f1 # Đổi đúng phiên bản trong data/ProjectSettings/ProjectVersion.txt
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: NRO_Hendy
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-${{ matrix.targetPlatform }}
+          path: build/${{ matrix.targetPlatform }}
