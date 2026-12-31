@@ -1,0 +1,40 @@
+# Unity-generated files and local editor state
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Bb]uild/
+[Bb]uilds/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+
+# Local signing material and credentials
+*.keystore
+*.jks
+*.p12
+*.pfx
+key.properties
+.env
+.env.*
+!.env.example
+
+# Local archives and generated packages
+*.rar
+*.7z
+*.zip
